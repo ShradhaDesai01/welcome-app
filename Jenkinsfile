@@ -33,7 +33,7 @@ pipeline {
                     if (isUnix()) {
                         sh 'docker build -t welcome-app .'
                     } else {
-                        bat 'docker build -t welcome-app .'
+                        bat '"C:/Users/ASUS/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t welcome-app .'
                     }
                 }
             }
