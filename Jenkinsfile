@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -25,14 +26,28 @@ pipeline {
                 }
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                script {
+                    if (isUnix()) {
+                        sh 'docker build -t welcome-app .'
+                    } else {
+                        bat 'docker build -t welcome-app .'
+                    }
+                }
+            }
+        }
     }
 
     post {
         success {
             echo 'Welcome App pipeline completed successfully!'
         }
+
         failure {
             echo 'Pipeline failed. Check the errors!'
         }
     }
 }
+```
